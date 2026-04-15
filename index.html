@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Filósofos &amp; A Condição Humana</title>
+  <link rel="shortcut icon" type="image/png" href="img/philosofia.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       SITE DE FILOSOFIA — ESTILOS
+       Estética: Editorial de museu
+       Paleta: Marfim quente, carvão, dourado
+       ========================================= */
+
+    :root {
+      --ivory:        #F8F5EF;
+      --ivory-dark:   #EDE8DF;
+      --ivory-border: #DDD5C8;
+      --charcoal:     #1C1C1C;
+      --charcoal-mid: #3A3A3A;
+      --charcoal-soft:#6B6560;
+      --gold:         #B8924A;
+      --gold-light:   #D4AE72;
+      --gold-subtle:  #F0E8D8;
+      --white:        #FFFFFF;
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans:  'Jost', 'Helvetica Neue', sans-serif;
+
+      --radius-sm:  6px;
+      --radius-md:  12px;
+      --radius-lg:  20px;
+
+      --shadow-card:  0 2px 16px rgba(28,28,28,0.07), 0 1px 4px rgba(28,28,28,0.04);
+      --shadow-hover: 0 12px 40px rgba(28,28,28,0.13), 0 4px 12px rgba(28,28,28,0.07);
+      --shadow-modal: 0 24px 80px rgba(28,28,28,0.22), 0 8px 24px rgba(28,28,28,0.1);
+
+      --transition-base: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background-color: var(--ivory);
+      color: var(--charcoal);
+      font-family: var(--font-sans);
+      font-weight: 300;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    em { font-style: italic; }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ===== RÓTULOS DE SEÇÃO ===== */
+    .section-label {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      color: var(--charcoal);
+      line-height: 1.2;
+    }
+
+    .section-title em { color: var(--gold); font-style: italic; }
+
+    /* ===== ANIMAÇÕES DE ENTRADA ===== */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal-up.visible { opacity: 1; transform: translateY(0); }
+
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+
+    /* ===== NAVEGAÇÃO ===== */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(248, 245, 239, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--transition-base), box-shadow var(--transition-base);
+    }
+
+    .nav.scrolled {
+      border-color: var(--ivory-border);
+      box-shadow: 0 2px 20px rgba(28,28,28,0.06);
+    }
+
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+
+    .nav-logo-symbol {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .nav-logo-text {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links { list-style: none; display: flex; gap: 36px; }
+
+    .nav-link {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--charcoal-soft);
+      transition: color var(--transition-base);
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 100%;
+      height: 1px;
+      background: var(--gold);
+      transition: right var(--transition-base);
+    }
+
+    .nav-link:hover { color: var(--charcoal); }
+    .nav-link:hover::after { right: 0; }
+
+    .nav-menu-btn {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-menu-btn span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--charcoal);
+      transition: var(--transition-base);
+    }
+
+    .nav-mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--ivory);
+      border-top: 1px solid var(--ivory-border);
+      padding: 16px 32px;
+      gap: 4px;
+    }
+
+    .nav-mobile-menu.open { display: flex; }
+
+    .nav-mobile-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--charcoal-mid);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--ivory-border);
+      transition: color var(--transition-base);
+    }
+
+    .nav-mobile-link:last-child { border-bottom: none; }
+    .nav-mobile-link:hover { color: var(--gold); }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 32px 80px;
+    }
+
+    .hero-bg-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 75% 30%, rgba(184,146,74,0.06) 0%, transparent 60%),
+        radial-gradient(circle at 20% 70%, rgba(184,146,74,0.04) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-bg-pattern::before {
+      content: '';
+      position: absolute;
+      top: 10%; right: 8%;
+      width: 340px; height: 340px;
+      border: 1px solid rgba(184,146,74,0.12);
+      border-radius: 50%;
+      animation: heroCirclePulse 6s ease-in-out infinite;
+    }
+
+    .hero-bg-pattern::after {
+      content: '';
+      position: absolute;
+      top: 12%; right: 10%;
+      width: 240px; height: 240px;
+      border: 1px solid rgba(184,146,74,0.18);
+      border-radius: 50%;
+      animation: heroCirclePulse 6s ease-in-out infinite 0.5s;
+    }
+
+    @keyframes heroCirclePulse {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.03); opacity: 1; }
+    }
+
+    .hero-content {
+      max-width: 760px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 300;
+      color: var(--charcoal);
+      line-height: 1.05;
+      margin-bottom: 28px;
+    }
+
+    .hero-title em { color: var(--gold); font-style: italic; }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      color: var(--charcoal-soft);
+      line-height: 1.8;
+      max-width: 580px;
+      margin: 0 auto 44px;
+      font-weight: 300;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--charcoal);
+      color: var(--ivory);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      border-radius: var(--radius-sm);
+      transition: background var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
+    }
+
+    .hero-cta:hover {
+      background: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(184,146,74,0.3);
+    }
+
+    .hero-cta svg { transition: transform var(--transition-base); }
+    .hero-cta:hover svg { transform: translateX(3px); }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      opacity: 0.4;
+      animation: heroScrollFade 2.5s ease-in-out infinite;
+    }
+
+    .hero-scroll-hint span {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--charcoal-soft);
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--charcoal-soft), transparent);
+    }
+
+    @keyframes heroScrollFade {
+      0%, 100% { opacity: 0.3; transform: translateX(-50%) translateY(0); }
+      50% { opacity: 0.6; transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ===== SOBRE ===== */
+    .about {
+      padding: 120px 0;
+      border-top: 1px solid var(--ivory-border);
+      background: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-left { position: sticky; top: 100px; }
+
+    .about-text {
+      font-size: 1.05rem;
+      color: var(--charcoal-mid);
+      line-height: 1.85;
+      margin-bottom: 24px;
+    }
+
+    .about-text em { color: var(--charcoal); font-style: italic; }
+
+    .about-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 36px;
+      padding-top: 36px;
+      border-top: 1px solid var(--ivory-border);
+    }
+
+    .pillar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ivory);
+      border: 1px solid var(--ivory-border);
+      padding: 8px 16px;
+      border-radius: 40px;
+    }
+
+    .pillar-icon { color: var(--gold); font-size: 0.6rem; }
+
+    .pillar-name {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--charcoal-mid);
+    }
+
+    /* ===== SEÇÃO FILÓSOFOS ===== */
+    .philosophers {
+      padding: 120px 0;
+      background: var(--ivory);
+    }
+
+    .philosophers-header { text-align: center; margin-bottom: 72px; }
+
+    .philosophers-intro {
+      font-size: 1rem;
+      color: var(--charcoal-soft);
+      margin-top: 16px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px 28px;
+      align-items: stretch;
+    }
+
+    /* ===== CARD ===== */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--ivory-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition:
+        transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow var(--transition-base),
+        border-color var(--transition-base);
+      opacity: 0;
+      transform: translateY(32px);
+      animation: cardReveal 0.6s ease forwards;
+    }
+
+    @keyframes cardReveal { to { opacity: 1; transform: translateY(0); } }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(184,146,74,0.35);
+    }
+
+    .card:active {
+      transform: translateY(-4px) scale(0.98);
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-portrait {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--ivory-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      position: relative;
+      z-index: 0;
+    }
+
+    .card-portrait:has(.card-portrait-img) .card-portrait-initials {
+      display: none;
+    }
+
+    .card-portrait-initials {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--gold);
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 1;
+      transition: transform var(--transition-base);
+    }
+
+    .card-portrait::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(184,146,74,0.1) 0%, transparent 70%);
+    }
+
+    .card:hover .card-portrait-initials { transform: scale(1.08); }
+
+    .card.featured .card-portrait {
+      background: linear-gradient(135deg, #EDE8DF 0%, #DDD5C8 100%);
+    }
+
+    .card-featured-badge {
+      position: absolute;
+      top: 12px; right: 12px;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 0.55rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 20px;
+    }
+
+    .card-body { padding: 20px; }
+
+    .card-era {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .card-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .card-desc {
+      font-size: 0.83rem;
+      color: var(--charcoal-soft);
+      line-height: 1.6;
+      margin-bottom: 18px;
+      display: -webkit-box;
+      line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      border-bottom: 1px solid var(--charcoal);
+      padding-bottom: 2px;
+      transition: color var(--transition-base), border-color var(--transition-base);
+    }
+
+    .card-btn svg { transition: transform var(--transition-base); }
+    .card:hover .card-btn { color: var(--gold); border-color: var(--gold); }
+    .card:hover .card-btn svg { transform: translateX(4px); }
+
+    /* ===== RODAPÉ ===== */
+    .footer {
+      background: var(--charcoal);
+      color: rgba(248,245,239,0.6);
+      padding: 64px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+    }
+
+    .footer-brand { display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-symbol {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .footer-tagline {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-style: italic;
+      color: rgba(248,245,239,0.5);
+    }
+
+    .footer-meta {
+      text-align: right;
+      font-size: 0.8rem;
+      line-height: 1.8;
+      color: rgba(248,245,239,0.45);
+    }
+
+    .footer-year { margin-top: 8px; color: rgba(248,245,239,0.3); display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .footer-date { font-size: 0.65rem; color: rgba(248,245,239,0.25); letter-spacing: 0.02em; flex-shrink: 0; }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(28, 28, 28, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-base);
+    }
+
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-modal);
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      transform: translateY(32px) scale(0.97);
+      transition: transform var(--transition-slow);
+      scroll-behavior: smooth;
+    }
+
+    .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+
+    .modal::-webkit-scrollbar { width: 4px; }
+    .modal::-webkit-scrollbar-track { background: transparent; }
+    .modal::-webkit-scrollbar-thumb { background: var(--ivory-border); border-radius: 2px; }
+
+    .modal-close {
+      position: sticky;
+      top: 20px;
+      float: right;
+      margin: 20px 20px 0 0;
+      width: 40px; height: 40px;
+      background: var(--ivory);
+      border: 1px solid var(--ivory-border);
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--charcoal-mid);
+      z-index: 10;
+      transition: background var(--transition-base), border-color var(--transition-base), color var(--transition-base);
+    }
+
+    .modal-close:hover {
+      background: var(--charcoal);
+      border-color: var(--charcoal);
+      color: var(--white);
+    }
+
+    .modal-content { padding: 0 48px 48px; clear: both; }
+
+    .modal-hero {
+      display: flex;
+      align-items: flex-end;
+      gap: 28px;
+      padding: 36px 0 32px;
+      border-bottom: 1px solid var(--ivory-border);
+      margin-bottom: 40px;
+    }
+
+    .modal-portrait {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: var(--ivory-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 2px solid var(--ivory-border);
+      overflow: hidden;
+    }
+
+    .modal-portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-portrait:has(.modal-portrait-img) .modal-portrait-initials {
+      display: none;
+    }
+
+    .modal-portrait-initials {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--gold);
+    }
+
+    .modal-era {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .modal-name {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 400;
+      color: var(--charcoal);
+      line-height: 1.1;
+    }
+
+    .modal-tagline {
+      font-size: 0.9rem;
+      color: var(--charcoal-soft);
+      font-style: italic;
+      font-family: var(--font-serif);
+      margin-top: 8px;
+    }
+
+    .modal-section { margin-bottom: 44px; }
+
+    .modal-section-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .modal-section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--ivory-border);
+    }
+
+    .modal-section-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .modal-text {
+      font-size: 0.95rem;
+      color: var(--charcoal-mid);
+      line-height: 1.85;
+      margin-bottom: 14px;
+    }
+
+    .modal-text strong { color: var(--charcoal); font-weight: 500; }
+
+    .works-list { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
+
+    .work-item {
+      background: var(--ivory);
+      border: 1px solid var(--ivory-border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      border-left: 3px solid var(--gold);
+    }
+
+    .work-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+
+    .work-year {
+      color: var(--gold);
+      font-size: 0.85rem;
+      margin-left: 8px;
+      font-weight: 300;
+    }
+
+    .work-desc {
+      font-size: 0.88rem;
+      color: var(--charcoal-soft);
+      line-height: 1.7;
+      margin-bottom: 8px;
+    }
+
+    .work-argument {
+      font-size: 0.85rem;
+      color: var(--charcoal-mid);
+      line-height: 1.7;
+      font-style: italic;
+      border-top: 1px solid var(--ivory-border);
+      padding-top: 10px;
+      margin-top: 8px;
+    }
+
+    .concepts-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+    .concept-tag {
+      background: var(--gold-subtle);
+      border: 1px solid rgba(184,146,74,0.25);
+      color: var(--charcoal-mid);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 40px;
+      letter-spacing: 0.04em;
+    }
+
+    .modal-loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 48px;
+      gap: 20px;
+    }
+
+    .modal-spinner {
+      width: 36px; height: 36px;
+      border: 2px solid var(--ivory-border);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .modal-loading-text {
+      font-size: 0.8rem;
+      color: var(--charcoal-soft);
+      letter-spacing: 0.08em;
+    }
+
+    /* ===== RESPONSIVO ===== */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-left { position: static; }
+      .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .cards-grid .card { grid-row: auto; grid-column: auto; justify-self: stretch; max-width: none; }
+      .nav-links { display: none; }
+      .nav-menu-btn { display: flex; }
+      .modal-content { padding: 0 28px 36px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 28px; }
+      .footer-meta { text-align: left; }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 20px; }
+      .nav-inner { padding: 0 20px; }
+      .nav-mobile-menu { padding: 16px 20px; }
+      .hero { padding: 120px 20px 80px; }
+      .about { padding: 80px 0; }
+      .philosophers { padding: 80px 0; }
+      .cards-grid { grid-template-columns: 1fr; gap: 16px; }
+      .cards-grid .card { grid-row: auto; grid-column: auto; justify-self: stretch; max-width: none; }
+      .modal-hero { flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px 0 24px; }
+      .modal-content { padding: 0 20px 28px; }
+      .hero-bg-pattern::before, .hero-bg-pattern::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVEGAÇÃO ===== -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <span class="nav-logo-symbol">φ</span>
+        <span class="nav-logo-text">Philosofia</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#sobre" class="nav-link">Sobre</a></li>
+        <li><a href="#filosofos" class="nav-link">Filósofos</a></li>
+        <li><a href="#rodape" class="nav-link">Projeto</a></li>
+      </ul>
+      <button class="nav-menu-btn" id="navMenuBtn" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile-menu" id="navMobileMenu">
+      <a href="#sobre" class="nav-mobile-link">Sobre</a>
+      <a href="#filosofos" class="nav-mobile-link">Filósofos</a>
+      <a href="#rodape" class="nav-mobile-link">Projeto</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow reveal-up">Introdução à Filosofia</p>
+      <h1 class="hero-title reveal-up delay-1">Filósofos <br><em>&amp; A Condição Humana</em></h1>
+      <p class="hero-subtitle reveal-up delay-2">
+        Da Atenas antiga à Praga do século XX — uma exploração dos pensadores que ousaram questionar a existência, o significado e a natureza do ser.
+      </p>
+      <a href="#filosofos" class="hero-cta reveal-up delay-3">
+        <span>Explorar as Mentes</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Rolar</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ===== SOBRE ===== -->
+  <section class="about" id="sobre">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-left">
+          <span class="section-label reveal-up">O que é Filosofia?</span>
+          <h2 class="section-title reveal-up delay-1">O amor pela sabedoria que <em>molda a civilização</em></h2>
+        </div>
+        <div class="about-right">
+          <p class="about-text reveal-up delay-2">
+            Filosofia — do grego <em>philos</em> (amor) e <em>sophia</em> (sabedoria) — é a investigação sistemática das questões mais fundamentais sobre a existência, o conhecimento, a ética e a realidade. Não é apenas uma disciplina acadêmica, mas o próprio alicerce sobre o qual repousam a ciência, a arte, o direito e a cultura.
+          </p>
+          <p class="about-text reveal-up delay-3">
+            De Sócrates questionando cidadãos sobre a virtude na ágora de Atenas, a Camus confrontando a absurdidade da vida moderna, os filósofos moldaram a forma como compreendemos a nós mesmos, nossas sociedades e nosso lugar no cosmos. Suas ideias vivem não apenas nos livros, mas nas estruturas do nosso mundo.
+          </p>
+          <div class="about-pillars reveal-up delay-4">
+            <div class="pillar"><span class="pillar-icon">◇</span><span class="pillar-name">Metafísica</span></div>
+            <div class="pillar"><span class="pillar-icon">◇</span><span class="pillar-name">Ética</span></div>
+            <div class="pillar"><span class="pillar-icon">◇</span><span class="pillar-name">Epistemologia</span></div>
+            <div class="pillar"><span class="pillar-icon">◇</span><span class="pillar-name">Existencialismo</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FILÓSOFOS ===== -->
+  <section class="philosophers" id="filosofos">
+    <div class="container">
+      <div class="philosophers-header">
+        <span class="section-label reveal-up">Os Pensadores</span>
+        <h2 class="section-title reveal-up delay-1">Nove Mentes que <em>Mudaram o Mundo</em></h2>
+        <p class="philosophers-intro reveal-up delay-2">Clique em qualquer filósofo para explorar sua vida, ideias e legado duradouro.</p>
+      </div>
+      <div class="cards-grid" id="cardsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== RODAPÉ ===== -->
+  <footer class="footer" id="rodape">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="footer-symbol">φ</span>
+          <p class="footer-tagline">Philosophia — O amor pela sabedoria</p>
+        </div>
+        <div class="footer-meta">
+          <p>Um projeto para buscar sabedoria e conhecimento</p>
+          <p>Explorando filosofia, existencialismo &amp; a condição humana</p>
+          <p class="footer-year"><span>© <span id="footerYear"></span></span><span class="footer-date">07/03</span></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== MODAL ===== -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose" aria-label="Fechar">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+
+    /* ===========================
+       DADOS DOS FILÓSOFOS
+       =========================== */
+    const COM_CAPA = ['socrates', 'platao', 'aristoteles', 'descartes', 'nietzsche', 'kafka', 'camus', 'dostoievski', 'tolstoi'];
+    const filosofos = [
+      {
+        id: 'socrates',
+        nome: 'Sócrates',
+        era: 'Grécia Antiga · 470–399 a.C.',
+        iniciais: 'So',
+        frase: '"A vida não examinada não vale a pena ser vivida."',
+        descCurta: 'O pai da filosofia ocidental, conhecido pelo método socrático e pela busca incessante da verdade ética por meio do diálogo.',
+        destaque: false,
+        conceitos: ['Método Socrático', 'Virtude', 'Elenco', 'Aporia', 'Autoconhecimento'],
+        bio: `Sócrates foi um filósofo grego clássico nascido em Atenas por volta de 470 a.C. Não deixou nenhuma obra escrita — tudo o que sabemos sobre ele vem dos escritos de seus discípulos, principalmente Platão e Xenofonte. Sócrates passou sua vida pelas ruas e praças de Atenas, envolvendo os cidadãos em conversas filosóficas, expondo frequentemente contradições em suas crenças por meio de questionamentos rigorosos.
+
+Foi julgado pela democracia ateniense em 399 a.C., acusado de impiedade e de corromper a juventude. Mesmo tendo a oportunidade de fugir, Sócrates escolheu aceitar sua sentença de morte, bebendo cicuta conforme ordenado pelo tribunal. Sua disposição para morrer por seus princípios tornou-se um dos atos mais poderosos na história da filosofia.`,
+        contexto: `Sócrates viveu durante a era de ouro de Atenas, um período de notável realização intelectual, artística e política. Era contemporâneo de Péricles, Sófocles e Aristófanes, e sua atividade filosófica coincidiu com a Guerra do Peloponeso entre Atenas e Esparta — uma guerra que acabaria por destruir a hegemonia ateniense e criar o clima social desiludido que levou a seu julgamento.`,
+        ideias: `Sócrates não afirmava ter respostas — dizia apenas que sabia que nada sabia. Seu método, o "método socrático" ou elenco, consistia em fazer perguntas incisivas que gradualmente revelavam as inconsistências nas crenças de seus interlocutores. Acreditava que a virtude era uma forma de conhecimento: se alguém compreendesse verdadeiramente o bem, agiria corretamente.
+
+Argumentava que a alma é a parte mais importante de uma pessoa, e que cuidar da alma — buscar a sabedoria e a virtude — era a mais alta vocação humana. Essa orientação ética o colocava em contraste direto com os sofistas, que ensinavam retórica mediante pagamento.`,
+        obras: [
+          { titulo: 'Apologia de Sócrates', ano: 'c. 399 a.C. (escrito por Platão)', descricao: 'Relato de Platão sobre o discurso de defesa de Sócrates em seu julgamento perante o júri ateniense.', argumento: 'Sócrates argumenta que serviu a Atenas expondo a ignorância de seus supostos cidadãos sábios, e que nenhum dano verdadeiro pode vir a um homem bom de uma condenação injusta.' },
+          { titulo: 'Mênon', ano: 'c. 380 a.C. (escrito por Platão)', descricao: 'Um diálogo que explora se a virtude pode ser ensinada, levando à teoria da reminiscência.', argumento: 'Sócrates propõe que o aprendizado é, na verdade, um processo de recordação do conhecimento que a alma possuía antes do nascimento — todo conhecimento é inato e aguarda ser ativado.' }
+        ],
+        influencia: `Sócrates é considerado o fundamento da filosofia ocidental. Seu discípulo Platão construiu todo um sistema filosófico com base no diálogo socrático, e por meio de Platão, Aristóteles, e toda a filosofia posterior carrega sua marca. O método socrático permanece central na educação jurídica, na investigação científica e nas pedagogias de pensamento crítico em todo o mundo.`
+      },
+      {
+        id: 'platao',
+        nome: 'Platão',
+        era: 'Grécia Antiga · 428–348 a.C.',
+        iniciais: 'Pl',
+        frase: '"Ao toque do amor, todos se tornam poetas."',
+        descCurta: 'Fundador da Academia e autor dos Diálogos, Platão desenvolveu a Teoria das Formas e o ideal do filósofo-rei.',
+        destaque: false,
+        conceitos: ['Teoria das Formas', 'Alegoria da Caverna', 'Filósofo-Rei', 'Alma Tripartite', 'Justiça'],
+        bio: `Platão nasceu em uma família aristocrática ateniense por volta de 428 a.C. Foi um devotado discípulo de Sócrates e estava presente no julgamento e na morte de seu mestre, evento que moldou profundamente sua perspectiva filosófica. Após a execução de Sócrates, Platão viajou extensamente pela Grécia, Egito e sul da Itália antes de fundar a Academia em Atenas por volta de 387 a.C. — uma das primeiras instituições de ensino superior do mundo ocidental.
+
+As obras escritas de Platão, compostas como diálogos, sobreviveram quase inteiramente intactas — uma rara fortuna na literatura antiga. Escreveu prodigamente ao longo de sua longa vida, com obras que variam desde os primeiros diálogos socráticos até a ambiciosa filosofia política da República.`,
+        contexto: `Platão viveu durante o declínio da democracia ateniense após a Guerra do Peloponeso. A democracia que executou seu amado mestre Sócrates tornou-o profundamente cético em relação ao governo popular. Sua filosofia política foi moldada pela convicção de que o governo deveria ser confiado àqueles com o conhecimento mais profundo do bem e da justiça — os filósofos-reis.`,
+        ideias: `A contribuição mais influente de Platão é a Teoria das Formas: a ideia de que o mundo físico percebido pelos sentidos é apenas uma sombra de um reino superior de abstrações eternas e perfeitas (Formas). A Forma da Beleza, da Justiça, ou do próprio Bem existe em um reino atemporal e imutável, enquanto a beleza, justiça e bondade terrenas são cópias imperfeitas.
+
+Sua Alegoria da Caverna ilustra isso: prisioneiros acorrentados em uma caverna confundem sombras na parede com a realidade. O filósofo é aquele que se liberta, sobe até a luz do sol e vê as coisas como realmente são.`,
+        obras: [
+          { titulo: 'A República', ano: 'c. 380 a.C.', descricao: 'A obra-prima de Platão, explorando a justiça, o Estado ideal e o filósofo-rei por meio de extenso diálogo.', argumento: 'A justiça é harmonia — na alma (entre razão, espírito e apetite) e no Estado (entre governantes, soldados e produtores). Apenas os filósofos que conhecem a Forma do Bem são aptos a governar.' },
+          { titulo: 'O Banquete', ano: 'c. 385 a.C.', descricao: 'Uma série de discursos em um jantar, cada um elogiando o deus Eros e explorando a natureza do amor.', argumento: 'O amor verdadeiro, pela "Escada da Beleza", ascende do amor por um único corpo belo ao amor por toda a beleza, depois à beleza da alma, do conhecimento, e finalmente à Beleza em si — a Forma da Beleza.' }
+        ],
+        influencia: `Alfred North Whitehead escreveu que a história da filosofia é "uma série de notas de rodapé a Platão". Sua influência é imensurável: moldou a teologia cristã e islâmica, estabeleceu o vocabulário da filosofia, influenciou o humanismo renascentista e criou o modelo para a universidade ocidental. A Teoria das Formas antecipou debates sobre universais que ocuparam filósofos por milênios.`
+      },
+      {
+        id: 'aristoteles',
+        nome: 'Aristóteles',
+        era: 'Grécia Antiga · 384–322 a.C.',
+        iniciais: 'Ar',
+        frase: '"Somos o que fazemos repetidamente. A excelência não é um ato, mas um hábito."',
+        descCurta: 'O maior discípulo de Platão, Aristóteles sistematizou vastos campos do conhecimento e definiu a lógica, a ética e a filosofia natural.',
+        destaque: false,
+        conceitos: ['Ética das Virtudes', 'Eudaimonia', 'Meio-Termo', 'Silogismo', 'Teleologia'],
+        bio: `Aristóteles nasceu em Estagira, no norte da Grécia, em 384 a.C. Aos dezessete anos ingressou na Academia de Platão em Atenas, onde estudou por vinte anos até a morte de Platão. Depois fundou sua própria escola, o Liceu, e tornou-se tutor do jovem Alexandre, o Grande. Seus escritos abrangem lógica, biologia, física, retórica, poética, política, ética e metafísica — tornando-o o pensador mais enciclopédico do mundo antigo.
+
+Ao contrário de Platão, que compôs suas obras como diálogos literários, os textos sobreviventes de Aristóteles se assemelham mais a anotações de aula — densos, sistemáticos e técnicos. Provavelmente eram textos didáticos usados no Liceu.`,
+        contexto: `O trabalho de Aristóteles representa uma virada decisiva do idealismo platônico em direção a uma investigação empírica do mundo natural. Onde Platão buscava a verdade em um reino transcendente das Formas, Aristóteles a buscava na observação cuidadosa das coisas como realmente são. Essa orientação empírica fez dele o fundador de muitas ciências naturais.`,
+        ideias: `Aristóteles rejeitou as Formas transcendentes de Platão em favor da forma imanente — a essência de uma coisa é interna a ela, não separada dela. Desenvolveu uma visão de mundo teleológica: tudo tem um fim natural (telos) em direção ao qual se move.
+
+Em ética, argumentou que o maior bem humano é a eudaimonia — frequentemente traduzida como "florescimento" ou "felicidade" — alcançada por meio do exercício da razão e da virtude. A virtude, para Aristóteles, é um meio-termo entre dois extremos: a coragem está entre a covardia e a temeridade, a generosidade entre a avareza e a prodigalidade.`,
+        obras: [
+          { titulo: 'Ética a Nicômaco', ano: 'c. 340 a.C.', descricao: 'A principal obra de Aristóteles sobre ética, explorando a natureza da vida boa e as virtudes.', argumento: 'A vida boa consiste no exercício das capacidades mais elevadas da alma em conformidade com a virtude. A felicidade não é um sentimento, mas uma atividade — a atividade de viver e agir bem.' },
+          { titulo: 'Política', ano: 'c. 335 a.C.', descricao: 'Um exame da natureza da cidade-estado e das melhores formas de governo.', argumento: 'O homem é por natureza um animal político; a polis é a mais alta forma de comunidade humana. A melhor constituição equilibra as reivindicações da excelência com as da liberdade e da igualdade.' }
+        ],
+        influencia: `A influência de Aristóteles na civilização ocidental não tem paralelo. Sua lógica dominou a educação europeia por dois mil anos. Sua filosofia natural moldou a ciência medieval. Sua ética permanece o ponto de partida para a ética das virtudes contemporânea. Sua Poética definiu o drama por milênios. Por meio de tradutores árabes, suas obras reentraram na Europa e formaram a espinha dorsal da filosofia Escolástica, incluindo o pensamento de Tomás de Aquino.`
+      },
+      {
+        id: 'descartes',
+        nome: 'René Descartes',
+        era: 'França · 1596–1650',
+        iniciais: 'De',
+        frase: '"Penso, logo existo."',
+        descCurta: 'O pai da filosofia moderna, Descartes buscou um fundamento indubitável para o conhecimento por meio da dúvida radical.',
+        destaque: false,
+        conceitos: ['Cogito Ergo Sum', 'Dúvida Metódica', 'Dualismo Mente-Corpo', 'Racionalismo', 'Ideias Inatas'],
+        bio: `René Descartes nasceu em La Haye en Touraine, França, em 1596. Educado em um colégio jesuíta, destacou-se em matemática — inventou o sistema de coordenadas cartesianas, que leva seu nome — antes de se voltar para a filosofia. Em busca de certeza em um mundo abalado pela revolução científica, empreendeu um projeto radical: duvidar de tudo o que pudesse possivelmente ser duvidado, em busca de algo absolutamente certo.
+
+Descartes viveu grande parte de sua vida adulta na República Holandesa, valorizando sua liberdade intelectual. Em 1649, aceitou o convite da Rainha Cristina da Suécia para lhe dar aulas de filosofia, mas o rigoroso inverno sueco se revelou fatal, e ele morreu de pneumonia em 1650.`,
+        contexto: `Descartes escreveu durante a Revolução Científica, período em que Copérnico, Galileu e Kepler haviam derrubado a antiga cosmologia aristotélica. As antigas certezas estavam ruindo, e Descartes buscou reconstruir o conhecimento sobre uma base inteiramente nova — uma que pudesse resistir aos desafios céticos que a nova ciência havia desencadeado.`,
+        ideias: `O método de dúvida radical de Descartes o levou a uma verdade indubitável: "Cogito, ergo sum" — "Penso, logo existo." Mesmo que um gênio maligno o enganasse sobre tudo, ele não poderia ser enganado sobre o fato de que estava pensando. Essa certeza do eu pensante tornou-se o fundamento de sua filosofia.
+
+Argumentou por um dualismo estrito entre mente (res cogitans — substância pensante) e corpo (res extensa — substância extensa). Esse dualismo mente-corpo tornou-se enormemente influente, mas também gerou o "problema difícil da consciência" — como a mente imaterial interage com o corpo material?`,
+        obras: [
+          { titulo: 'Meditações sobre a Filosofia Primeira', ano: '1641', descricao: 'Seis meditações filosóficas que aplicam sistematicamente a dúvida metódica para chegar ao conhecimento certo.', argumento: 'Por meio da dúvida progressiva, Descartes estabelece a certeza do eu pensante, prova a existência de Deus e distingue a natureza da mente da matéria — construindo um sistema racionalista de conhecimento do zero.' },
+          { titulo: 'Discurso do Método', ano: '1637', descricao: 'Um relato autobiográfico do desenvolvimento intelectual de Descartes e das regras metodológicas que ele criou.', argumento: 'O conhecimento científico e filosófico deve proceder passo a passo, aceitando apenas o que é claro e distinto, dividindo os problemas em partes e procedendo do simples ao complexo.' }
+        ],
+        influencia: `Descartes é o fundador decisivo da filosofia moderna. Sua "virada para o sujeito" — fazendo do eu e de sua certeza o ponto de partida da filosofia — moldou todo o pensamento ocidental subsequente. Seu racionalismo influenciou Espinosa e Leibniz. Seu dualismo definiu o problema mente-corpo com o qual a filosofia ainda lida hoje. Sua matematização da natureza contribuiu fundamentalmente para a revolução científica.`
+      },
+      {
+        id: 'nietzsche',
+        nome: 'Friedrich Nietzsche',
+        era: 'Alemanha · 1844–1900',
+        iniciais: 'Ni',
+        frase: '"Deus está morto. Deus permanece morto. E nós o matamos."',
+        descCurta: 'Um dos pensadores mais provocadores da história, Nietzsche proclamou a morte de Deus e exigiu uma reavaliação radical de todos os valores.',
+        destaque: false,
+        conceitos: ['Vontade de Poder', 'Super-Homem', 'Eterno Retorno', 'Moral de Senhor e Escravo', 'Niilismo'],
+        bio: `Friedrich Nietzsche nasceu em Röcken, Prússia, em 1844. Prodígio infantil, tornou-se o professor mais jovem de filologia clássica da Universidade da Basileia aos 24 anos. A saúde precária o assomou durante toda a vida, forçando sua aposentadoria antecipada. Passou anos perambulando por pensões europeias, escrevendo furiosamente, até seu colapso mental em 1889 — se por sífilis, condição genética ou outra causa, ainda é debatido.
+
+Passou os últimos onze anos de sua vida em estado de incapacidade mental, cuidado por sua mãe e depois por sua irmã, que administrou controversamente seu espólio literário.`,
+        contexto: `Nietzsche escreveu à sombra da teoria da evolução de Darwin e da crescente secularização da sociedade europeia. Via o colapso da metafísica cristã tanto como um enorme perigo — a ameaça do niilismo — quanto como uma extraordinária oportunidade de superação humana. Sua proclamação de que "Deus está morto" não era um ateísmo triunfante, mas um diagnóstico de crise cultural.`,
+        ideias: `Nietzsche argumentou que a moralidade tradicional — especialmente a moralidade cristã — era uma "moral de escravo" nascida do ressentimento, projetada para suprimir a vitalidade e a criatividade de indivíduos superiores. Exigiu uma "reavaliação de todos os valores" e celebrou a afirmação da vida, a força e a criatividade.
+
+Seu conceito de Super-Homem (Übermensch) descrevia um ideal de autodomínio humano e criação de valores. A doutrina do Eterno Retorno — a ideia de que todos os eventos se repetirão infinitamente — era seu teste definitivo de afirmação da vida: você consegue dizer sim à sua vida de forma tão completa que desejaria vivê-la novamente, exatamente como foi, para sempre?`,
+        obras: [
+          { titulo: 'Assim Falou Zaratustra', ano: '1883–85', descricao: 'Uma obra literário-filosófica em que o profeta Zaratustra desce das montanhas para ensinar a humanidade.', argumento: 'O Super-Homem representa a maior possibilidade da humanidade — um ser que cria novos valores em vez de herdar os antigos. A morte de Deus exige que a humanidade assuma a responsabilidade por seu próprio significado.' },
+          { titulo: 'Além do Bem e do Mal', ano: '1886', descricao: 'Uma crítica aos filósofos passados e uma visão de uma nova filosofia afirmadora da vida.', argumento: 'Os filósofos sempre serviram a agendas moralizantes ocultas; uma filosofia verdadeiramente livre deve ir "além" das categorias convencionais de bem e mal e afirmar a plena complexidade da vida.' }
+        ],
+        influencia: `A influência de Nietzsche é enorme e controversa. Inspirou o existencialismo (Sartre, Camus, Heidegger), o pós-modernismo (Derrida, Foucault) e o modernismo literário. Seu conceito de perspectivismo — que não há fatos, apenas interpretações — antecipou o relativismo do século XX. Sua obra foi tragicamente apropriada pela ideologia nazista, embora isso fosse uma distorção grosseira de seu pensamento real.`
+      },
+      {
+        id: 'kafka',
+        nome: 'Franz Kafka',
+        era: 'Praga · 1883–1924',
+        iniciais: 'Ka',
+        frase: '"Um livro deve ser o machado para o mar congelado dentro de nós."',
+        descCurta: 'Romancista tcheco-alemão cujos mundos burocráticos e aterrorizantes deram nome a um tipo inteiramente novo de experiência existencial: o kafkiano.',
+        destaque: true,
+        conceitos: ['Alienação', 'Absurdo Burocrático', 'O Kafkiano', 'Culpa', 'Crise de Identidade', 'Ansiedade Existencial'],
+        bio: `Franz Kafka nasceu em Praga em 1883, então parte do Império Austro-Húngaro, em uma família judaica de língua alemã. Trabalhou durante a maior parte de sua vida como funcionário de seguros, escrevendo sua ficção nas horas noturnas. Sua relação com o pai dominador o marcou profundamente — sua inacabada "Carta ao Pai" é um notável documento psicológico.
+
+Kafka sofreu de tuberculose nos últimos anos de sua vida e morreu em 1924, aos quarenta anos, sem ter publicado a maior parte de suas obras principais. Em seu leito de morte, instruiu seu amigo Max Brod a queimar todos os seus manuscritos inéditos. Brod recusou — e ao fazê-lo, deu ao mundo O Processo, O Castelo e América.`,
+        contexto: `Kafka escreveu ao fundo do colapso do Império Austro-Húngaro, do nacionalismo crescente e da experiência de intelectuais judeus assimilados presos entre múltiplas identidades culturais. Sua Praga era uma cidade de complexidade burocrática e tensões étnicas. Ele experimentou em primeira mão a maquinaria desumanizante das instituições modernas — por meio de seu trabalho em seguros — e transformou essa experiência em pesadelo existencial.
+
+Sua ficção antecipa o totalitarismo, a burocracia de massa e o deslocamento existencial que definiriam o século XX. Quando O Processo foi publicado em 1925, o nazismo já estava em ascensão; quando o pleno horror da violência burocrática do século se desdobrou, Kafka pareceu profético.`,
+        ideias: `A obra de Kafka não é filosófica no sentido acadêmico, mas dramatiza problemas filosóficos com extraordinário poder. Seus temas centrais são a alienação — o estranhamento do indivíduo da sociedade, dos outros e de si mesmo — e o absurdo da autoridade.
+
+No mundo de Kafka, os seres humanos se veem sujeitos a leis e julgamentos que não conseguem compreender, acusados de culpas que não conseguem identificar, presos em sistemas que não conseguem navegar. Isso cria uma profunda ansiedade existencial: o indivíduo está fundamentalmente só, fundamentalmente incapaz de acessar ou compreender as forças que o governam.
+
+Kafka retrata a experiência moderna de ser um sujeito sem soberania — um eu definido inteiramente por forças e sistemas externos. Seus protagonistas tipicamente carecem de interioridade: Josef K. não se conhece; Gregor Samsa não consegue comunicar sua vida interior após sua transformação. Isso sugere que, na sociedade moderna, o eu pode ser nada mais do que uma função social.`,
+        obras: [
+          { titulo: 'O Processo', ano: '1925 (póstumo)', descricao: 'Josef K., um funcionário bancário, é preso certa manhã sem ser informado de qual crime é acusado. Ele passa o romance tentando navegar por um opaco sistema judicial para se defender de uma acusação não especificada.', argumento: 'O romance dramatiza a condição existencial da culpa sem causa — a sensação de que se é condenado sem saber por quê ou por quem. Retrata como os sistemas burocráticos modernos despojam os indivíduos de agência e compreensibilidade, reduzindo-os a objetos em um processo que não conseguem entender ou influenciar. Kafka sugere que a culpa e o julgamento podem ser fundamentais para a própria existência humana: estamos sempre já condenados.' },
+          { titulo: 'A Metamorfose', ano: '1915', descricao: 'Gregor Samsa acorda certa manhã e descobre ter se transformado em um enorme inseto. A história acompanha o efeito dessa transformação em sua família e sua gradual desumanização.', argumento: 'A Metamorfose é a declaração mais concentrada de Kafka sobre a alienação. A transformação de Gregor literaliza o que já havia ocorrido espiritualmente: ele foi reduzido, por seu papel como provedor da família e funcionário de escritório, a uma criatura não humana. O horror da família e seu eventual alívio com sua morte sugerem que o trabalhador moderno é valorizado apenas instrumentalmente. A história também retrata o fracasso catastrófico da comunicação humana — Gregor não consegue mais falar, mas ainda compreende; está presente mas é inatingível.' }
+        ],
+        influencia: `O adjetivo "kafkiano" entrou em todos os principais idiomas, denotando situações de absurdo burocrático, culpa inexplicável e desamparo existencial. A influência de Kafka se estende pela literatura (Samuel Beckett, Gabriel García Márquez, Paul Auster), filosofia (Albert Camus se inspirou diretamente em Kafka para seu conceito do absurdo), cinema (Orson Welles adaptou O Processo em 1962) e teoria política (a análise do totalitarismo de Hannah Arendt ressoa profundamente com os mundos burocráticos de Kafka).
+
+Sua obra permanece urgentemente relevante em uma era de vigilância em expansão, governança algorítmica e burocracias digitais que tornam cada vez mais difícil para os indivíduos compreender ou contestar os sistemas que governam suas vidas.`
+      },
+      {
+        id: 'camus',
+        nome: 'Albert Camus',
+        era: 'Argélia / França · 1913–1960',
+        iniciais: 'Ca',
+        frase: '"É preciso imaginar Sísifo feliz."',
+        descCurta: 'Autor e filósofo do absurdismo ganhador do Nobel, Camus confrontou a tensão fundamental entre o anseio humano por significado e o silêncio do universo.',
+        destaque: true,
+        conceitos: ['Absurdismo', 'O Absurdo', 'Revolta', 'Solidariedade', 'Niilismo Rejeitado', 'Humanismo Mediterrâneo'],
+        bio: `Albert Camus nasceu em 1913 em Mondovi, Argélia, então colônia francesa, em uma família pobre da classe trabalhadora. Seu pai morreu na Primeira Guerra Mundial quando Camus era bebê; cresceu em Argel em uma casa sem água encanada, criado por sua mãe surda e quase analfabeta. Um professor que reconheceu sua inteligência excepcional providenciou uma bolsa de estudos que mudou o rumo de sua vida.
+
+Estudou filosofia na Universidade de Argel, atuou na Resistência Francesa durante a ocupação nazista da França e editou o jornal clandestino Combat. Recebeu o Prêmio Nobel de Literatura em 1957, aos quarenta e quatro anos — um dos mais jovens laureados de todos os tempos. Morreu em um acidente de carro em 1960, no auge de seus poderes, deixando para trás um romance autobiográfico inacabado, O Primeiro Homem.`,
+        contexto: `Camus escreveu à sombra de duas guerras mundiais, do totalitarismo nazista, do terror stalinista e da violência colonial na Argélia. Sua filosofia emergiu dessa experiência da história em seu estado mais brutal — uma história que parecia zombar de qualquer afirmação de que o universo era ordenado, significativo ou justo.
+
+Envolveu-se em uma famosa disputa pública com Jean-Paul Sartre, que abraçou o engajamento político e o marxismo; Camus, embora igualmente engajado, recusou-se a sacrificar o julgamento moral a programas políticos, insistindo que os fins nunca justificam os meios. Essa disputa definiu uma geração da vida intelectual francesa.`,
+        ideias: `Camus definiu o conceito central de sua filosofia: o Absurdo surge da colisão entre o desejo urgente do ser humano por clareza, significado e justiça, e o silêncio absoluto do mundo — sua recusa em fornecer qualquer dessas coisas. O universo não se importa; não oferece respostas.
+
+Três respostas ao Absurdo são possíveis, argumentou Camus. A primeira é o suicídio físico — literalmente encerrar a própria vida. A segunda é o suicídio filosófico — refugiar-se na religião, na ideologia ou em qualquer sistema de significado que finja que o absurdo não existe. Camus rejeitou ambas.
+
+A terceira resposta é a revolta: viver plenamente na consciência do Absurdo, sem ilusões, sem aceitar nem a morte nem consolações falsas. Sísifo, condenado para sempre a rolar seu rochedo morro acima apenas para vê-lo rolar de volta, é a imagem dessa condição. Mas — crucialmente — "é preciso imaginar Sísifo feliz." Em sua revolta, em sua plena consciência de sua condição, ele derrota o absurdo recusando-se a ser esmagado por ele.
+
+Camus também desenvolveu uma poderosa ética de solidariedade e compaixão humana. Em A Peste, a epidemia torna-se uma metáfora para a condição existencial: estamos todos juntos nisso, e a única resposta significativa é cuidar uns dos outros.`,
+        obras: [
+          { titulo: 'O Mito de Sísifo', ano: '1942', descricao: 'O ensaio filosófico de Camus que estabelece o conceito do Absurdo e explora como se pode viver com significado à sua sombra.', argumento: 'A questão filosófica fundamental é se a vida vale a pena ser vivida diante de sua aparente falta de sentido. Camus argumenta que a resposta honesta ao Absurdo não é o suicídio nem a evasão religiosa, mas a revolta — um abraço pleno, consciente e alegre da vida precisamente porque não oferece nenhum significado último. Sísifo, eternamente condenado ao trabalho inútil, torna-se o modelo de Camus do herói absurdo.' },
+          { titulo: 'O Estrangeiro', ano: '1942', descricao: 'O romance acompanha Meursault, um francês argelino emocionalmente distante, pela morte de sua mãe, um assassinato acidental, e sua subsequente julgamento e condenação.', argumento: 'Meursault é punido não principalmente pelo assassinato que comete, mas por sua recusa em performar o luto, o sentimento e a piedade religiosa. O romance sugere que a sociedade condena aqueles que falham em subscrever suas convenções narrativas. Em seu despertar final, Meursault alcança uma espécie de consciência Absurda — "abrindo-se para a suave indiferença do mundo" e encontrando paz nela.' }
+        ],
+        influencia: `A influência de Camus abrange literatura, filosofia e política. Seu conceito do Absurdo tornou-se fundamental para o pensamento existencialista e pós-existencialista. Sua insistência ética na dignidade e solidariedade humanas fez dele uma referência moral para o século XX. Seu humanismo mediterrâneo — enraizado na alegria física do sol, do mar e da existência corporal — ofereceu um contraponto às vertentes mais sombrias do niilismo europeu.
+
+Escritores de Toni Morrison a Haruki Murakami citam sua influência. Seus escritos políticos sobre a Argélia, a pena de morte e a violência política permanecem urgentemente relevantes. Em uma era de extremismo político e ansiedade existencial, o chamado de Camus à revolta sem desespero continua a falar.`
+      },
+      {
+        id: 'dostoievski',
+        nome: 'Fiódor Dostoiévski',
+        era: 'Rússia · 1821–1881',
+        iniciais: 'Do',
+        frase: '"O homem às vezes está extraordinariamente, apaixonadamente apaixonado pelo sofrimento."',
+        descCurta: 'Romancista russo e proto-existencialista cujos personagens lutam com liberdade, culpa, fé e os recessos mais sombrios da psicologia humana.',
+        destaque: true,
+        conceitos: ['Livre-Arbítrio', 'Sofrimento', 'Redenção', 'O Homem do Subterrâneo', 'O Grande Inquisidor', 'Cristo vs. Instituição'],
+        bio: `Fiódor Mikhailovitch Dostoiévski nasceu em Moscou em 1821, filho de um médico. Sua vida precoce foi marcada pela pobreza e pelo assassinato repentino de seu pai por servos. Envolveu-se em um círculo revolucionário, foi preso, condenado à morte e — em um ato calculado de crueldade psicológica ordenado pelo Czar Nicolau I — levado diante do pelotão de fuzilamento apenas para ter sua sentença comutada para exílio na Sibéria no último momento.
+
+Passou quatro anos em um campo de trabalho na Sibéria, experiência que descreveu em Recordações da Casa dos Mortos. Esse encontro com a extremidade do sofrimento humano, com criminosos e oprimidos, transformou seu pensamento. Retornou a São Petersburgo como um escritor diferente e um homem transformado. Lutou contra o vício do jogo durante toda a vida e morreu em 1881, no auge de sua fama literária.`,
+        contexto: `Dostoiévski escreveu durante o reinado dos czares, em uma Rússia passando por uma modernização rápida e desorientadora — a abolição da servidão, a ascensão do radicalismo niilista, a influência do racionalismo e do ateísmo ocidentais, e a convulsão das antigas estruturas sociais. Era um feroz oponente do liberalismo e do socialismo ocidentais, insistindo que a engenharia social racional nunca poderia dar conta da complexidade irracional da alma humana.
+
+Seus romances são respostas às crises filosóficas de sua época: o que acontece quando a fé desmorona? O que preenche o vazio? Como se deve viver em um mundo que pode estar vazio de significado?`,
+        ideias: `Dostoiévski não era um filósofo sistemático, mas seus romances estão entre os textos filosoficamente mais ricos que existem. Sua preocupação central é a liberdade humana. Ele era profundamente desconfiante de projetos utópicos racionais — o "Palácio de Cristal" de perfeita organização social — porque negam a irracionalidade fundamental da vontade humana. O despeito e a perversidade do Homem do Subterrâneo são uma afirmação de liberdade contra o determinismo.
+
+Dostoiévski explorou as consequências devastadoras da perda da fé. "Se Deus não existe, tudo é permitido" — essas palavras, associadas a Ivan Karamázov, resumem seu medo mais profundo: que o ateísmo leva inevitavelmente ao niilismo moral e depois ao assassinato. No entanto, a grande conquista de Dostoiévski é que seu romance realmente dá voz plena à posição ateísta por meio de Ivan — tornando-a genuinamente convincente — antes de dramatizar suas consequências.
+
+Sua compreensão da psicologia — a simultaneidade de amor e ódio, o prazer da abasement, a psicologia da culpa — antecipou Freud por décadas. Seus personagens são capazes das combinações mais contraditórias de nobreza e degradação, iluminando a plena ambiguidade da natureza humana.`,
+        obras: [
+          { titulo: 'Crime e Castigo', ano: '1866', descricao: 'O estudante Raskólnikov assassina uma usurária, acreditando ser um indivíduo superior isento da lei moral comum. O romance acompanha sua desintegração psicológica e eventual redenção.', argumento: 'Dostoiévski refuta o argumento nietzschiano (avant la lettre) de que indivíduos superiores podem transgredir a lei moral. O sofrimento de Raskólnikov não é apenas legal ou social, mas ontológico: o assassinato danifica algo dentro dele que não pode ser reparado pela lógica. Apenas a confissão, o sofrimento e a possibilidade do amor espiritual — encarnado por Sônia — podem restaurar sua humanidade.' },
+          { titulo: 'Os Irmãos Karamázov', ano: '1880', descricao: 'A obra-prima de Dostoiévski, acompanhando três irmãos — o apaixonado Dmitri, o intelectual Ivan e o santo Aliócha — pelo assassinato de seu pai e a tempestade filosófica que ele desencadeia.', argumento: 'O romance é estruturado como uma colisão de visões de mundo. A rebelião de Ivan contra Deus é o argumento ateísta mais poderoso da literatura: ele se recusa a aceitar um Deus que permite o sofrimento de crianças inocentes. A seção do "Grande Inquisidor" é o diagnóstico de Dostoiévski da religião institucional e do paternalismo autoritário. Contra a rebelião de Ivan, Dostoiévski coloca a fé de Aliócha — não intelectual, mas encarnada, expressa em amor ativo.' },
+          { titulo: 'Memórias do Subsolo', ano: '1864', descricao: 'Um narrador amargo e isolado — o Homem do Subterrâneo — reclama contra o racionalismo, a harmonia social e o Palácio de Cristal do progresso utilitarista.', argumento: 'O Homem do Subterrâneo demonstra que os seres humanos são irredutivamente irracionais: agirão contra seu próprio interesse simplesmente para afirmar sua liberdade. O desejo de liberdade, mesmo a liberdade destrutiva, é mais fundamental do que o desejo de felicidade ou bem-estar. Este é o desafio de Dostoiévski a toda engenharia social utópica: não se pode construir uma sociedade perfeita para seres que sempre escolherão o despeito em vez da lógica.' }
+        ],
+        influencia: `A influência de Dostoiévski na literatura mundial é incalculável. Nietzsche o considerava o único psicólogo do qual tinha algo a aprender. Freud reconheceu sua antecipação de insights psicanalíticos. Kafka, Camus, Sartre e praticamente todos os grandes existencialistas se basearam nele. Faulkner, García Márquez, Ralph Ellison e Toni Morrison citam sua influência.
+
+Seu "romance polifônico" — uma forma em que múltiplas vozes recebem peso genuíno e não são subordinadas a uma ideologia autoral — foi identificado por Mikhail Bakhtin como sua maior contribuição para a literatura. O Grande Inquisidor permanece um dos diagnósticos mais perturbadores da relação entre instituições espirituais e liberdade humana já escritos.`
+      },
+      {
+        id: 'tolstoi',
+        nome: 'Liev Tolstói',
+        era: 'Rússia · 1828–1910',
+        iniciais: 'To',
+        frase: '"Todas as famílias felizes se parecem; cada família infeliz é infeliz à sua maneira."',
+        descCurta: 'Romancista russo monumental, Tolstói investigou com profundidade épica a guerra, o amor, a culpa e a busca espiritual por uma vida autêntica.',
+        destaque: false,
+        conceitos: ['Moralidade Cristã', 'Não Violência', 'Sentido da Vida', 'Hipocrisia Social', 'Conversão Espiritual'],
+        bio: `Liev Nikoláievitch Tolstói nasceu em 1828, em Iásnaia Poliana, uma propriedade rural da nobreza russa. Órfão ainda jovem, foi criado por parentes e sempre se viu dividido entre o privilégio aristocrático e a atração pelos camponeses de sua terra natal. Serviu como oficial no exército durante a Guerra da Crimeia, experiência que alimentaria a matéria bruta de Guerra e Paz.
+Depois de alcançar fama literária imensa, Tolstói passou por uma profunda crise espiritual na meia-idade, narrada em Confissão. Convencido de que sua vida até então fora vazia e moralmente corrompida, aproximou-se de uma forma radical de cristianismo, centrada no Sermão da Montanha, na pobreza voluntária e na não violência. Entrou em conflito com a Igreja Ortodoxa e com sua própria família, vivendo seus últimos anos como um profeta inquieto, seguido por discípulos de todo o mundo.`,
+        contexto: `Tolstói escreveu durante o século XIX tardio, em uma Rússia marcada pela servidão, por reformas incompletas e pelo crescimento de movimentos revolucionários. Era contemporâneo de Dostoiévski e de Tchaikovsky, testemunhando o choque entre uma aristocracia decadente e um povo camponês miserável.
+Sua crise espiritual coincidiu com uma época de intensos debates sobre ciência, fé, socialismo e niilismo. Tolstói rejeitou tanto o niilismo ateu quanto as formas institucionais da religião, propondo em seu lugar uma ética cristã radicalmente simples, baseada na não resistência ao mal e no amor ao próximo. Sua leitura do cristianismo influenciaria diretamente pensadores e ativistas como Gandhi e Martin Luther King Jr.`,
+        ideias: `Tolstói via a literatura como um instrumento moral: o romance deveria revelar, com honestidade implacável, a verdade sobre a alma humana e sobre as estruturas sociais injustas. Em suas obras, a hipocrisia da alta sociedade russa — seus bailes, adultérios, jogos e vaidades — é colocada em contraste com a autenticidade buscada (e raramente alcançada) por indivíduos em crise.
+Sua conversão o levou a defender uma forma de cristianismo não institucional, centrado nos ensinamentos éticos de Jesus, especialmente na exigência de amar os inimigos e rejeitar a violência. Para Tolstói, os Estados modernos, baseados em exércitos, punições e propriedade privada concentrada, eram intrinsecamente anticristãos. A verdadeira vida moral exigiria simplicidade, trabalho manual e uma ruptura com as estruturas de poder.
+Ao mesmo tempo, Tolstói sabia que o ideal moral absoluto é quase impossível de viver plenamente. Suas personagens oscilam entre o desejo de pureza e a força do desejo, do orgulho e das convenções sociais. Essa tensão entre o ideal e o real é o coração trágico de sua obra.`,
+        obras: [
+          { titulo: 'Guerra e Paz', ano: '1869', descricao: 'Um vasto romance que acompanha várias famílias aristocráticas russas durante as Guerras Napoleônicas, entrelaçando história, filosofia e a vida íntima de seus personagens.', argumento: 'Tolstói desmonta a ideia de que a história é feita por grandes homens. Em vez disso, mostra como eventos históricos emergem de incontáveis decisões pequenas e contingentes. Ao seguir Pierre, Natacha, Andréi e outros, explora a busca humana por sentido em meio ao caos da guerra e da vida cotidiana.' },
+          { titulo: 'Anna Kariênina', ano: '1877', descricao: 'A história paralela de Anna, que abandona o casamento por um amor adúltero, e de Konstantin Liévin, que busca uma vida autêntica no campo.', argumento: 'O romance contrasta duas respostas ao vazio da alta sociedade: a de Anna, que procura sentido no amor apaixonado e acaba esmagada por convenções sociais e culpa; e a de Liévin, que encontra uma forma simples e quase mística de fé na vida rural, no trabalho e na família. Tolstói expõe a crueldade da moralidade social, que pune seletivamente e esconde sua própria hipocrisia.' },
+          { titulo: 'A Morte de Ivan Ilitch', ano: '1886', descricao: 'Uma novela sobre um juiz de meia-idade que, ao adoecer mortalmente, é forçado a encarar a superficialidade de sua vida inteira.', argumento: 'À beira da morte, Ivan Ilitch percebe que viveu "corretamente" segundo os padrões sociais, mas de maneira espiritualmente vazia. A iminência da morte destrói todas as justificativas convencionais — carreira, status, decoro — e abre a possibilidade tardia de uma autenticidade radical, baseada na compaixão e na verdade sobre si mesmo.' }
+        ],
+        influencia: `Tolstói é um dos pilares da literatura mundial. Seus romances redefiniram o que um romance pode fazer — em extensão, profundidade psicológica e alcance filosófico. Henry James o chamou de "o maior mestre da arte da ficção" que já existiu.
+Sua ética da não violência influenciou diretamente Gandhi, que leu e trocou cartas com Tolstói, e, por meio de Gandhi, o movimento pelos direitos civis liderado por Martin Luther King Jr. Escritores como Thomas Mann, Virginia Woolf, Isaac Bashevis Singer e Chimamanda Ngozi Adichie reconhecem sua marca. Em um mundo obcecado por velocidade e sucesso, os romances de Tolstói continuam a lembrar que a pergunta decisiva é como viver de forma verdadeira diante da morte e do sofrimento.`
+      }
+    ];
+
+    /* ===========================
+       RENDERIZAR CARDS
+       =========================== */
+    function renderizarCards() {
+      const grid = document.getElementById('cardsGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      filosofos.forEach((f, index) => {
+        const card = document.createElement('article');
+        card.className = `card${f.destaque ? ' featured' : ''}`;
+        card.style.animationDelay = `${index * 0.08}s`;
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `Saiba mais sobre ${f.nome}`);
+
+        const portraitContent = COM_CAPA.includes(f.id)
+          ? `<img src="img/${f.id}.webp" alt="${f.nome}" class="card-portrait-img" loading="lazy">`
+          : `<span class="card-portrait-initials">${f.iniciais}</span>`;
+
+        card.innerHTML = `
+          <div class="card-portrait">
+            ${portraitContent}
+            ${f.destaque ? '<span class="card-featured-badge">Destaque</span>' : ''}
+          </div>
+          <div class="card-body">
+            <p class="card-era">${f.era}</p>
+            <h3 class="card-name">${f.nome}</h3>
+            <p class="card-desc">${f.descCurta}</p>
+            <span class="card-btn">
+              Saiba Mais
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          abrirModal(f);
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            abrirModal(f);
+          }
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    /* ===========================
+       MODAL
+       =========================== */
+    function abrirModal(filosofo) {
+      const overlay = document.getElementById('modalOverlay');
+      const content = document.getElementById('modalContent');
+
+      content.innerHTML = `
+        <div class="modal-loading">
+          <div class="modal-spinner"></div>
+          <p class="modal-loading-text">Carregando…</p>
+        </div>
+      `;
+
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+
+      setTimeout(() => {
+        content.innerHTML = construirModalHTML(filosofo);
+        document.getElementById('modal').scrollTop = 0;
+      }, 360);
+    }
+
+    function fecharModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function construirModalHTML(f) {
+      const obrasHTML = f.obras.map(o => `
+        <div class="work-item">
+          <p class="work-title">${o.titulo}${o.ano ? `<span class="work-year">${o.ano}</span>` : ''}</p>
+          <p class="work-desc">${o.descricao}</p>
+          <p class="work-argument"><strong>Argumento principal:</strong> ${o.argumento}</p>
+        </div>
+      `).join('');
+
+      const conceitosHTML = f.conceitos.map(c => `<span class="concept-tag">${c}</span>`).join('');
+
+      const paragrafos = (texto) =>
+        texto.split('\n\n').map(p => `<p class="modal-text">${p.trim()}</p>`).join('');
+
+      const modalPortraitContent = COM_CAPA.includes(f.id)
+        ? `<img src="img/${f.id}.webp" alt="${f.nome}" class="modal-portrait-img">`
+        : `<span class="modal-portrait-initials">${f.iniciais}</span>`;
+
+      return `
+        <div class="modal-hero">
+          <div class="modal-portrait">
+            ${modalPortraitContent}
+          </div>
+          <div class="modal-hero-info">
+            <p class="modal-era">${f.era}</p>
+            <h2 class="modal-name" id="modalTitle">${f.nome}</h2>
+            <p class="modal-tagline">${f.frase}</p>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <p class="modal-section-label">Conceitos-Chave</p>
+          <div class="concepts-list">${conceitosHTML}</div>
+        </div>
+
+        <div class="modal-section">
+          <p class="modal-section-label">Quem Foi</p>
+          <h3 class="modal-section-title">Biografia</h3>
+          ${paragrafos(f.bio)}
+        </div>
+
+        <div class="modal-section">
+          <p class="modal-section-label">Contexto Histórico</p>
+          ${paragrafos(f.contexto)}
+        </div>
+
+        <div class="modal-section">
+          <p class="modal-section-label">Principais Ideias</p>
+          <h3 class="modal-section-title">Visão Filosófica</h3>
+          ${paragrafos(f.ideias)}
+        </div>
+
+        <div class="modal-section">
+          <p class="modal-section-label">Obras Importantes</p>
+          <h3 class="modal-section-title">Principais Escritos</h3>
+          <div class="works-list">${obrasHTML}</div>
+        </div>
+
+        <div class="modal-section">
+          <p class="modal-section-label">Legado &amp; Influência</p>
+          ${paragrafos(f.influencia)}
+        </div>
+      `;
+    }
+
+    /* ===========================
+       NAVEGAÇÃO
+       =========================== */
+    function iniciarNav() {
+      const nav = document.getElementById('nav');
+      const menuBtn = document.getElementById('navMenuBtn');
+      const mobileMenu = document.getElementById('navMobileMenu');
+
+      window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 40);
+      }, { passive: true });
+
+      menuBtn.addEventListener('click', () => {
+        const aberto = mobileMenu.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', aberto);
+      });
+
+      document.querySelectorAll('.nav-mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', false);
+        });
+      });
+
+      document.querySelectorAll('a[href^="#"]').forEach(ancora => {
+        ancora.addEventListener('click', function (e) {
+          const alvo = document.querySelector(this.getAttribute('href'));
+          if (alvo) {
+            e.preventDefault();
+            const topo = alvo.getBoundingClientRect().top + window.scrollY - 80;
+            window.scrollTo({ top: topo, behavior: 'smooth' });
+          }
+        });
+      });
+    }
+
+    /* ===========================
+       ANIMAÇÃO DE ENTRADA
+       =========================== */
+    function iniciarReveal() {
+      const elementos = document.querySelectorAll('.reveal-up');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        elementos.forEach(el => observer.observe(el));
+      } else {
+        elementos.forEach(el => el.classList.add('visible'));
+      }
+    }
+
+    /* ===========================
+       EVENTOS DO MODAL
+       =========================== */
+    function iniciarModal() {
+      document.getElementById('modalClose').addEventListener('click', fecharModal);
+      document.getElementById('modalOverlay').addEventListener('click', (e) => {
+        if (e.target === document.getElementById('modalOverlay')) fecharModal();
+      });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharModal(); });
+    }
+
+    /* ===========================
+       INICIALIZAÇÃO
+       =========================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderizarCards();
+      iniciarNav();
+      iniciarReveal();
+      iniciarModal();
+      document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+      // Revelar hero com pequeno delay
+      setTimeout(() => {
+        document.querySelectorAll('.hero .reveal-up').forEach(el => el.classList.add('visible'));
+      }, 200);
+    });
+  </script>
+</body>
+</html>
